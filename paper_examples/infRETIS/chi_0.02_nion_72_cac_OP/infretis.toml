@@ -1,0 +1,40 @@
+# infretis config
+
+[runner]
+workers = 4
+wmdrun = [ 0,0,0,0 ]
+
+[simulation]
+interfaces = [ -4.9000, -4.8106, -4.6953, -4.5995, -4.4912, -4.3682, -4.2583, -4.1367, -3.9718, -3.7000]
+steps = 2000
+seed = 2
+load_dir = 'load'
+shooting_moves = ["sh", "sh", "wf", "wf", "wf", "wf", "wf", "wf", "wf", "wf" ] # number od interfaces 
+
+[simulation.tis_set]
+maxlength = 15000
+allowmaxlength = true
+zero_momentum = true
+n_jumps = 5
+interface_cap = -3.8
+
+[engine]
+class = 'lammps'
+engine = 'lammps'
+input_path = 'lammps_input'
+lmp = 'srun --exact -n 16 --mem-per-cpu 2G lmp'
+#lmp = 'mpirun -np 1 lmp_py'
+timestep = 0.001
+subcycles = 100
+temperature = 300
+atom_style = "full"
+
+[orderparameter]
+class = 'OrderX'
+module = "orderp.py"
+
+[output]
+data_dir = "./"
+screen = 1
+pattern = false
+delete_old = false # delete old accepted trajectories (all .lammpstrj files)
