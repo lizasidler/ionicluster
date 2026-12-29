@@ -3,7 +3,7 @@ import numpy as np
 from ionicluster import IOUtils
 
 def test_list_paths_dirs():
-	utils = IOUtils('../paper_examples/infRETIS/chi_0.01_nion_72_cac_OP/load')
+	utils = IOUtils(pytestconfig.rootpath / 'paper_examples/infRETIS/chi_0.01_nion_72_cac_OP/load')
 
 	dirs = utils.list_paths_dirs()
 
@@ -11,7 +11,7 @@ def test_list_paths_dirs():
 
 
 def test_list_trj():
-	utils = IOUtils('../paper_examples/infRETIS/chi_0.01_nion_72_cac_OP/load/0/accepted')
+	utils = IOUtils(pytestconfig.rootpath / 'paper_examples/infRETIS/chi_0.01_nion_72_cac_OP/load/0/accepted')
 
 	trjs = utils.list_trjs()
 
@@ -19,7 +19,7 @@ def test_list_trj():
 
 
 def test_find_valid_frames():
-	utils = IOUtils('../paper_examples/infRETIS/chi_0.01_nion_72_cac_OP/load')
+	utils = IOUtils(pytestconfig.rootpath / 'paper_examples/infRETIS/chi_0.01_nion_72_cac_OP/load')
 
 	valid_frames, path_len = utils.find_valid_frames('0')
 
