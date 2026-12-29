@@ -58,7 +58,7 @@ class IOUtils:
 		return dir_list
 
 
-	def list_trjs(self, current_dir : str) -> list:
+	def list_trjs(self, current_dir : str = None) -> list:
 		"""
 		infRETIS
 		Finds all trajectories in the current path (`load/current_dir`).
@@ -74,7 +74,12 @@ class IOUtils:
 		list
 		    the list of the trajectories
 		"""
-		self.current_dir_path = join(self.load_path, current_dir, 'accepted')
+		if current_dir:
+			self.current_dir_path = join(self.load_path, current_dir, 'accepted')
+
+		else:
+			self.current_dir_path = self.load_path
+			
 		return [i for i in listdir(self.current_dir_path) if 'lammpstrj' in i ]
 
 
