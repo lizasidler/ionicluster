@@ -29,8 +29,7 @@ class StructureAnalyser:
 		self,
 		box : np.ndarray| None = None,
 		pos_A : np.ndarray | None = None,
-		pos_B : np.ndarray | None = None,
-		init: bool = False
+		pos_B : np.ndarray | None = None
 		):
 		"""
 		Parameters
@@ -49,11 +48,16 @@ class StructureAnalyser:
 		ValueError
 		    "Expected array shape (6,), but got {box.shape}"
 		"""
-		if init:
-			box = np.array([1, 1, 1, 90, 90, 90])  
+		# If data is provided at creation time, update immediately
 
-		self.update(box, pos_A, pos_B)
+		if box is not None and pos_A is not None:
+			self.update(box, pos_A, pos_B)
+		else:
+			print("ClusterAnalyser initialized empty. Remember to call .update() before counting.")
 
+	# ==========================================
+	# MAIN METHODS (Public Interface)
+	# ==========================================
 
 	def update(
 		self,
@@ -68,15 +72,11 @@ class StructureAnalyser:
 			self.box = box
 			self.pos_A = pos_A
 			self.pos_B = pos_B
-		
-	# ==========================================
-	# MAIN METHODS (Public Interface)
-	# ==========================================
-
+	
 
 	def Rg_K1_K2(
 		self,
-		pos : np.ndarray,
+		pos : np.ndarray | None = None,
 		masses : np.ndarray | None = None
 		) -> tuple[float, float, float, float, float, float]:
 		"""
@@ -100,6 +100,11 @@ class StructureAnalyser:
 		    L1, L2, L3 -- eigenvalues of the tensor of gyration.
 
 		"""
+
+		pos = self._set_pos(pos)[0]
+
+		if pos is None:
+			raise Valueerror(f'Need positions')
 
 		if masses is None:
 			masses = np.ones(len(pos))
@@ -214,7 +219,7 @@ class StructureAnalyser:
 
 				elif d0 < dist[i, j] <= dmax:
 				    CN[i] += self._cos(dist[i, j], dmax, d0)
-
+				    
 		if len(CN)==1:
 			return CN[0]
 
@@ -435,7 +440,7 @@ class StructureAnalyser:
 	    return dist
 
 
-	def _set_pos(self, pos_A, pos_B):
+	def _set_pos(self, pos_A=None, pos_B=None):
 
 		if pos_A is None:
 			pos_A = self.pos_A
