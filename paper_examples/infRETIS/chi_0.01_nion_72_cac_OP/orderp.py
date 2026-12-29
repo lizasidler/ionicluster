@@ -15,8 +15,8 @@ c_id_list = C.indices
 Ow = u.select_atoms('type 4')
 ow_id_list = Ow.indices
 
-struct = StructureAnalyser(init = True)
-cl = ClusterAnalyser(init = True)
+struct = StructureAnalyser()
+cl = ClusterAnalyser()
 
 
 class OrderX(OrderParameter):

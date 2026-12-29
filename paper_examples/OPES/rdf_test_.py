@@ -29,10 +29,10 @@ count_all = 0
 
 # set up analysers
 
-cl = ClusterAnalyser(init = True)
-_ca = StructureAnalyser(init = True)
-_c = StructureAnalyser(init = True)
-_all = StructureAnalyser(init = True)
+cl = ClusterAnalyser()
+_ca = StructureAnalyser()
+_c = StructureAnalyser()
+_all = StructureAnalyser()
 
 io_utils = IOUtils('.')
 
@@ -40,7 +40,6 @@ io_utils = IOUtils('.')
 # find all OPES trajectories in chronological order
 
 trjs_list = io_utils.list_biased_trjs()
-
 
 for trj in trjs_list[:1]:
 

@@ -20,8 +20,8 @@ io_utils = IOUtils('.')
 
 trjs_list = io_utils.list_biased_trjs()
 
-_ca = StructureAnalyser(init = True)
-_c = StructureAnalyser(init = True)
+_ca = StructureAnalyser()
+_c = StructureAnalyser()
 
 file = open('nb_list.txt', 'w')
 

@@ -24,8 +24,8 @@ dirs = io_utils.list_paths_dirs()
 rg_hist_per_cl_size = np.zeros((n_caco3+1, 250), dtype=float)
 rg_array = np.linspace(0, 15, 250)
 
-cl = ClusterAnalyser(init = True)
-struct = StructureAnalyser(init = True)
+cl = ClusterAnalyser()
+struct = StructureAnalyser()
 
 for d in tqdm(dirs):
 

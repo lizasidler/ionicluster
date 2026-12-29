@@ -29,11 +29,11 @@ count_all = 0
 
 # set up analysers
 
-cl = ClusterAnalyser(init = True)
+cl = ClusterAnalyser()
 
-_ca = StructureAnalyser(init = True)
-_c = StructureAnalyser(init = True)
-_all = StructureAnalyser(init = True)
+_ca = StructureAnalyser()
+_c = StructureAnalyser()
+_all = StructureAnalyser()
 
 # find all path directories (dirs)
 

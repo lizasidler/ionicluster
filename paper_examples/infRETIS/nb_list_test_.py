@@ -20,8 +20,8 @@ n_units = int(72/2) #for the current study, number of the CaCO3 units
 io_utils = IOUtils('chi_0.01_nion_72_cac_OP/load')
 dirs = io_utils.list_paths_dirs()
 
-_ca = StructureAnalyser(init = True)
-_c = StructureAnalyser(init = True)
+_ca = StructureAnalyser()
+_c = StructureAnalyser()
 
 for d in tqdm(dirs):
 
