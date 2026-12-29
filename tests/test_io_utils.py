@@ -2,24 +2,24 @@ import pytest
 import numpy as np
 from ionicluster import IOUtils
 
-def test_list_paths_dirs():
-	utils = IOUtils(pytestconfig.rootpath / 'paper_examples/infRETIS/chi_0.01_nion_72_cac_OP/load')
+def test_list_paths_dirs(pytestconfig):
+	utils = IOUtils(str(pytestconfig.rootpath / 'paper_examples/infRETIS/chi_0.01_nion_72_cac_OP/load'))
 
 	dirs = utils.list_paths_dirs()
 
 	assert dirs == ['0', '1']
 
 
-def test_list_trj():
-	utils = IOUtils(pytestconfig.rootpath / 'paper_examples/infRETIS/chi_0.01_nion_72_cac_OP/load/0/accepted')
+def test_list_trj(pytestconfig):
+	utils = IOUtils(str(pytestconfig.rootpath / 'paper_examples/infRETIS/chi_0.01_nion_72_cac_OP/load/0/accepted'))
 
 	trjs = utils.list_trjs()
 
 	assert trjs == ['000_230547_2209_trajB.lammpstrj', 'second.lammpstrj']
 
 
-def test_find_valid_frames():
-	utils = IOUtils(pytestconfig.rootpath / 'paper_examples/infRETIS/chi_0.01_nion_72_cac_OP/load')
+def test_find_valid_frames(pytestconfig):
+	utils = IOUtils(str(pytestconfig.rootpath / 'paper_examples/infRETIS/chi_0.01_nion_72_cac_OP/load'))
 
 	valid_frames, path_len = utils.find_valid_frames('0')
 
